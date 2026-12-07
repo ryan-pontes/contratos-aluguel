@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ (android:dataExtractionRules). Os dados do app (localStorage do WebView em
+     app_webview/, dentro do domínio root) têm os documentos do casal e dos inquilinos.
+     PRD §Privacidade: os dados ficam no aparelho.
+     - cloud-backup: nada vai para o backup na nuvem do Google. Cada domínio sai inteiro
+       (path "." vale para a pasta toda, recursivo).
+     - device-transfer: na troca de celular por cabo ou Wi-Fi direto, os dados vão junto; essa
+       cópia não passa por nuvem. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+        <exclude domain="device_root" path="." />
+        <exclude domain="device_file" path="." />
+        <exclude domain="device_database" path="." />
+        <exclude domain="device_sharedpref" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="root" path="." />
+    </device-transfer>
+</data-extraction-rules>

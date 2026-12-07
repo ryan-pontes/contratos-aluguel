@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 e anteriores (android:fullBackupContent). Nessas versões a mesma regra vale para
+     o backup na nuvem e para a transferência entre aparelhos, sem como separar: tudo fica de
+     fora, para nada ir para a nuvem: os nove domínios, inclusive os quatro device_* do
+     armazenamento protegido pelo dispositivo. No Android 12+ vale data_extraction_rules.xml.
+     scripts/apk.mjs confere no APK assinado que nenhum domínio ficou de fora. -->
+<full-backup-content>
+    <exclude domain="root" path="." />
+    <exclude domain="file" path="." />
+    <exclude domain="database" path="." />
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="external" path="." />
+    <exclude domain="device_root" path="." />
+    <exclude domain="device_file" path="." />
+    <exclude domain="device_database" path="." />
+    <exclude domain="device_sharedpref" path="." />
+</full-backup-content>

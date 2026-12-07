@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Aluguel</string>
+    <string name="title_activity_main">Aluguel</string>
+    <string name="package_name">com.nodechat.aluguel</string>
+    <string name="custom_url_scheme">com.nodechat.aluguel</string>
+</resources>

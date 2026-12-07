@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gerado por scripts/gerar-icones-android.mjs. Não edite à mão. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <group android:pivotX="256" android:pivotY="256" android:scaleX="0.72" android:scaleY="0.72">
+        <path android:fillColor="#d8d2c4" android:pathData="M264,100 H376 A18,18 0 0 1 394,118 V298 A18,18 0 0 1 376,316 H264 A18,18 0 0 1 246,298 V118 A18,18 0 0 1 264,100 Z" />
+        <path android:fillColor="#003e31" android:pathData="M295,142 H351 A11,11 0 0 1 362,153 V153 A11,11 0 0 1 351,164 H295 A11,11 0 0 1 284,153 V153 A11,11 0 0 1 295,142 Z" />
+        <path android:fillColor="#003e31" android:pathData="M295,184 H351 A11,11 0 0 1 362,195 V195 A11,11 0 0 1 351,206 H295 A11,11 0 0 1 284,195 V195 A11,11 0 0 1 295,184 Z" />
+        <path android:fillColor="#003e31" android:strokeColor="#003e31" android:strokeWidth="16" android:strokeLineJoin="round" android:pathData="M118 270 L230 166 L342 270 L316 270 L316 404 L144 404 L144 270 Z" />
+        <path android:fillColor="#f9f6f2" android:pathData="M118 270 L230 166 L342 270 L316 270 L316 404 L144 404 L144 270 Z" />
+        <path android:fillColor="#003e31" android:pathData="M212,322 H248 A6,6 0 0 1 254,328 V398 A6,6 0 0 1 248,404 H212 A6,6 0 0 1 206,398 V328 A6,6 0 0 1 212,322 Z" />
+    </group>
+</vector>

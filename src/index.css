@@ -1,0 +1,232 @@
+@import 'tailwindcss';
+
+/*
+ * Fontes self-hosted (nada de Google Fonts/CDN — ARCHITECTURE §Segurança do que existe).
+ * Arquivos em public/fonts/, licença SIL OFL 1.1 ao lado de cada família.
+ * unicode-range copiado dos metadados oficiais (@fontsource), subset latin + latin-ext.
+ */
+@font-face {
+  font-family: 'Public Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('/fonts/PublicSans-Variable-latin.woff2') format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Public Sans Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 700;
+  src: url('/fonts/PublicSans-Variable-latin-ext.woff2') format('woff2-variations');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/Spectral-Regular-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/Spectral-Regular-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('/fonts/Spectral-SemiBold-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Spectral';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('/fonts/Spectral-SemiBold-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Spectral';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/Spectral-Italic-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Spectral';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/Spectral-Italic-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+/*
+ * Tokens de tema (DESIGN.md §Paleta de cores) dentro de @theme: Tailwind v4
+ * exige @theme para gerar utilitário (bg-bg, text-accent, rounded-md...) —
+ * é a tradução do bloco "Tailwind config" (v3, extend) de DESIGN.md para a
+ * sintaxe por CSS da v4. @theme não aceita media query (regra da própria
+ * ferramenta); o tema escuro é a override abaixo, em :root sem @layer —
+ * CSS sem camada sempre vence sobre `@layer theme`, qualquer que seja a ordem
+ * no arquivo (spec de cascade layers), então a variável muda e os utilitários
+ * que a usam (via var()) acompanham.
+ */
+@theme {
+  /* tema claro — principal (DESIGN.md §Paleta de cores) */
+  --color-bg: oklch(97.5% 0.006 85);
+  --color-surface: oklch(99% 0.003 85);
+  --color-surface-2: oklch(94% 0.008 85);
+  --color-border: oklch(58% 0.015 265);
+  --color-text: oklch(22% 0.012 265);
+  --color-text-muted: oklch(45% 0.01 265);
+  --color-text-faint: oklch(
+    62% 0.008 265
+  ); /* nunca em corpo de texto, só divisor/ícone decorativo */
+  --color-accent: oklch(32% 0.07 175); /* verde-petróleo, "tinta de carimbo" */
+  --color-accent-hover: oklch(26% 0.075 175);
+  --color-on-accent: oklch(99% 0.003 85); /* texto sobre o acento (botão primário) */
+  --color-success: oklch(45% 0.1 150);
+  --color-warning: oklch(50% 0.13 70);
+  --color-error: oklch(42% 0.17 25);
+
+  /* tipografia (DESIGN.md §Tailwind config) */
+  --font-display: 'Spectral', Georgia, serif; /* só dentro do componente de contrato */
+  --font-body:
+    'Public Sans Variable', system-ui, sans-serif; /* fallback só se o woff2 falhar ao carregar */
+
+  /*
+   * Escala de interface (DESIGN.md §Tipografia, base 18px) — story 05 resolve a lacuna que a
+   * story 01 deixou aberta (ver nota mais abaixo, mantida por registro histórico). `--text-*`
+   * já é o namespace que o próprio Tailwind v4 usa para gerar `text-sm`/`text-base`/`text-lg`/
+   * `text-xl`/`text-2xl` (confirmado em node_modules/tailwindcss/theme.css: cada tamanho vem
+   * acompanhado de `--text-<nome>--line-height`) — redefinir as chaves aqui dentro do @theme
+   * do projeto sobrescreve o valor default dessas mesmas utilidades; `--text-md` é uma chave
+   * nova no mesmo namespace, por isso gera a utilidade nova `text-md` do mesmo jeito. Valores
+   * em rem (1rem = 16px, raiz sem override em index.html) para respeitar o zoom de fonte do
+   * navegador — nunca px fixo em escala de texto.
+   */
+  --text-sm: 0.9375rem; /* 15px */
+  --text-sm--line-height: 1.5rem; /* 24px — legenda/metadado, nunca corpo nem erro */
+  --text-base: 1.125rem; /* 18px */
+  --text-base--line-height: 1.75rem; /* 28px — corpo padrão de toda a interface */
+  --text-md: 1.25rem; /* 20px */
+  --text-md--line-height: 2rem; /* 32px — rótulo de campo, texto de botão */
+  --text-lg: 1.5rem; /* 24px */
+  --text-lg--line-height: 2rem; /* 32px — subtítulo de passo, nome de imóvel */
+  --text-xl: 1.875rem; /* 30px */
+  --text-xl--line-height: 2.25rem; /* 36px — título do passo atual */
+  --text-2xl: 2.375rem; /* 38px */
+  --text-2xl--line-height: 2.75rem; /* 44px — título de tela, uso raro */
+
+  /* raios (DESIGN.md §Espaçamento e raios — nunca acima de 8px) */
+  --radius-sm: 4px; /* input, checkbox, badge */
+  --radius-md: 6px; /* botão */
+  --radius-lg: 8px; /* cartão */
+
+  /* easing (DESIGN.md §Animação) */
+  --ease-primary: cubic-bezier(0.22, 1, 0.36, 1); /* ease-out suave, sem bounce */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: oklch(17% 0.012 265);
+    --color-surface: oklch(22% 0.014 265);
+    --color-surface-2: oklch(27% 0.016 265);
+    --color-border: oklch(60% 0.016 265);
+    --color-text: oklch(94% 0.006 85);
+    --color-text-muted: oklch(72% 0.01 85);
+    --color-text-faint: oklch(55% 0.01 85);
+    --color-accent: oklch(72% 0.1 175);
+    --color-accent-hover: oklch(78% 0.1 175);
+    --color-on-accent: oklch(
+      17% 0.012 265
+    ); /* no escuro o acento é claro: texto escuro, nunca branco (branco daria 2,4:1) */
+    --color-success: oklch(70% 0.12 150);
+    --color-warning: oklch(75% 0.13 70);
+    --color-error: oklch(68% 0.16 25);
+  }
+}
+
+:root {
+  /* O navegador desenha controles nativos (seta do select, barra de rolagem, <dialog>) no tema
+     do aparelho. Sem isto, no tema escuro o <dialog> herdava texto preto do navegador. */
+  color-scheme: light dark;
+
+  /* escala do documento impresso — pt (DESIGN.md §Tipografia) */
+  --print-text-body: 12pt/1.5; /* corpo de cláusula */
+  --print-text-clause: 13pt/1.3; /* título de cláusula, semibold, versalete */
+  --print-text-title: 16pt/1.3; /* título do contrato, centrado, maiúsculas */
+  --print-text-meta: 9pt/1.3; /* numeração de página/rodapé */
+
+  /* espaçamento (DESIGN.md §Espaçamento e raios) — grid de 4px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --touch-target-min: 48px; /* mínimo absoluto de qualquer alvo clicável */
+
+  /* animação (DESIGN.md §Animação) */
+  --duration-micro: 100ms; /* feedback de toque */
+  --duration-base: 200ms; /* troca de passo, crossfade */
+  --duration-enter: 240ms; /* entrada de cartão/diálogo */
+  --duration-exit: 160ms; /* saída, mais rápida que entrada */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-micro: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-enter: 0.01ms;
+    --duration-exit: 0.01ms;
+  }
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  /* Com letra grande, uma palavra comprida ("segurança" num título) quebra em vez de empurrar
+     a página para o lado. */
+  overflow-wrap: break-word;
+}

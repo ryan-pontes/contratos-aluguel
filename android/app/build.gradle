@@ -1,0 +1,70 @@
+apply plugin: 'com.android.application'
+
+def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
+def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
+def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
+def junitVersion = rootProject.ext.junitVersion
+def androidxJunitVersion = rootProject.ext.androidxJunitVersion
+def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
+
+/*
+ * Versão do app vem do package.json, o mesmo número do rodapé do site (__APP_VERSION__).
+ * versionName = "1.2.3"; versionCode = 1 * 10000 + 2 * 100 + 3 = 10203. O Android só instala
+ * por cima se o versionCode novo for maior que o instalado; com semver crescente e minor/patch
+ * abaixo de 100, ele sempre cresce. Subir a versão: `npm version patch` (ou minor/major) e
+ * `npm run apk`. Ver README §App Android.
+ */
+def pacote = new groovy.json.JsonSlurper().parse(file('../../package.json'))
+def (maior, menor, correcao) = pacote.version.tokenize('.').collect { it.toInteger() }
+if (menor > 99 || correcao > 99) {
+    throw new GradleException("versão ${pacote.version}: minor e patch precisam ficar abaixo de 100 para o versionCode crescer")
+}
+def codigoDaVersao = maior * 10000 + menor * 100 + correcao
+
+android {
+    namespace = "com.nodechat.aluguel"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "com.nodechat.aluguel"
+        minSdkVersion rootProject.ext.minSdkVersion
+        versionCode codigoDaVersao
+        versionName pacote.version
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+        }
+    }
+    buildTypes {
+        release {
+            // Sem signingConfig de propósito: o Gradle gera o APK sem assinatura e
+            // `scripts/apk.mjs` assina com apksigner, lendo a senha do Keychain. A keystore e a
+            // senha nunca passam pelo repositório nem pela config do Gradle.
+            minifyEnabled true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+}
+
+apply from: 'capacitor.build.gradle'
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

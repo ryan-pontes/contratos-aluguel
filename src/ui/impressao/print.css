@@ -1,0 +1,121 @@
+/**
+ * DESIGN.md §Especificação da folha A4 (contrato impresso) — colado literalmente (story 10).
+ * Superfície separada da interface: sempre preto no branco, independente do tema (claro/
+ * escuro) escolhido na tela. Por isso nenhuma regra abaixo depende de `@media print`, exceto
+ * `@page` (que, por natureza, só o navegador aplica ao imprimir): o CSS vale tanto para o
+ * documento impresso quanto para qualquer prévia em tela que reaproveite `.documento`
+ * (`TextoDoContrato`), nunca o papel-marfim nem as cores do tema da interface.
+ *
+ * Sem `@layer`: Tailwind v4 (`@import 'tailwindcss'`) gera `bg-surface`/`text-text`/etc. dentro
+ * de `@layer utilities`; CSS sem camada sempre vence sobre CSS em camada, qualquer que seja a
+ * ordem de carregamento (CSS Cascading and Layers) — mesmo mecanismo já usado em
+ * `src/index.css` para o tema escuro sobrescrever `@theme`.
+ */
+@page {
+  size: A4;
+  margin: 3cm 2.5cm 2.5cm 2.5cm; /* topo maior, dá peso ao título do contrato */
+
+  /* Numeração no pé de cada folha: contrato de várias páginas é rubricado folha a folha, e
+     "Página 3 de 8" mostra que nenhuma foi trocada ou retirada. Navegador sem suporte a
+     caixas de margem só ignora a regra. */
+  @bottom-center {
+    content: 'Página ' counter(page) ' de ' counter(pages);
+    font-family: Spectral, Georgia, serif;
+    font-size: 9pt;
+    color: oklch(15% 0 0);
+  }
+}
+
+.documento {
+  font-family: var(--font-display); /* Spectral */
+  color: oklch(15% 0 0); /* preto quase puro, máxima reprodução em impressora P&B */
+  background: #fff; /* sempre branco puro na impressão, nunca o papel-marfim da UI */
+  /* Tela: 1rem (16px, o mesmo 12pt do papel na letra padrão) acompanha a letra grande do
+     celular. Os tokens --print-text-* têm a forma "12pt/1.5", que não vale em font-size: o
+     navegador descartava a regra e título, cláusula e corpo saíam todos do mesmo tamanho. */
+  font-size: 1rem;
+  line-height: 1.5;
+  orphans: 3;
+  widows: 3;
+}
+
+.documento .titulo-contrato {
+  font-size: 1.333rem; /* 16pt na letra padrão */
+  line-height: 1.3;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+  break-after: avoid; /* título nunca separado do primeiro parágrafo */
+}
+
+.documento .clausula-titulo {
+  font-size: 1.0833rem; /* 13pt na letra padrão */
+  line-height: 1.3;
+  font-weight: 600;
+  break-after: avoid; /* título de cláusula nunca sozinho no fim da página */
+  break-inside: avoid;
+}
+
+/* Fecho ("E, por estarem de acordo...") nunca fica sozinho no pé da página, longe das
+   assinaturas. */
+.documento .fecho {
+  break-after: avoid;
+  /* As lacunas da data ("_____ de ____ de ____", ligadas por espaço não separável) cabem numa
+     linha do A4; numa tela estreita ou com letra grande, quebram em vez de vazar para o lado. */
+  overflow-wrap: break-word;
+}
+
+/* O bloco inteiro pode passar de uma página (locador, inquilino, fiador, cônjuge e duas
+   testemunhas): exigir que ele nunca quebre empurrava todas as assinaturas para uma folha sem
+   texto do contrato. A quebra é proibida só dentro de cada assinatura. */
+.documento .bloco-assinatura {
+  display: block;
+  margin-top: 0.5cm;
+}
+
+/* Papel e CPF abaixo do nome. Cor fixa: a cor "apagada" da interface muda com o tema e, no
+   tema escuro, ficava cinza-claro sobre o branco do documento (contraste 2,5:1). */
+.documento .papel-assinatura {
+  color: oklch(35% 0 0);
+  /* Tamanho do documento, não da interface: com `text-sm` (rem) o papel e o CPF embaixo da
+     assinatura cresciam com a letra da tela e, a 160%, saíam maiores que o nome no PDF. */
+  font-size: 0.8333rem; /* 10pt na letra padrão */
+  line-height: 1.3;
+}
+
+.documento .bloco-assinatura .linha {
+  border-top: 1px solid oklch(15% 0 0);
+  margin-top: 1.8cm; /* espaço físico para assinatura a caneta */
+  padding-top: 4px;
+  break-inside: avoid;
+}
+
+/* Papel: tamanhos fixos da escala do documento (DESIGN.md §Tipografia), qualquer que seja a letra
+   escolhida no aparelho. */
+@media print {
+  /* Fundo da página sempre branco no papel. O Chrome do computador nem imprime cor de fundo
+     (opção "Gráficos de fundo" desligada), mas o WebView do app Android imprime: sem isto o
+     papel-marfim da interface (ou o fundo escuro, no tema escuro) aparecia em volta do contrato
+     e no resto da última folha. O `Layout` faz o mesmo com `print:bg-white`. `html body` só
+     para ganhar do `body` de `index.css` em qualquer ordem de carregamento. */
+  html,
+  html body {
+    background: #fff;
+  }
+
+  .documento {
+    font-size: 12pt;
+  }
+
+  .documento .titulo-contrato {
+    font-size: 16pt;
+  }
+
+  .documento .clausula-titulo {
+    font-size: 13pt;
+  }
+
+  .documento .papel-assinatura {
+    font-size: 10pt;
+  }
+}

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Contratos de Aluguel">
+  <rect width="512" height="512" rx="96" fill="#003e31" />
+  <g transform="translate(256 256) scale(1.12) translate(-256 -256)">
+  <rect x="246" y="100" width="148" height="216" rx="18" fill="#d8d2c4" />
+  <rect x="284" y="142" width="78" height="22" rx="11" fill="#003e31" />
+  <rect x="284" y="184" width="78" height="22" rx="11" fill="#003e31" />
+  <path d="M118 270 L230 166 L342 270 L316 270 L316 404 L144 404 L144 270 Z"
+    fill="#f9f6f2" stroke="#003e31" stroke-width="16" stroke-linejoin="round" paint-order="stroke" />
+  <rect x="206" y="322" width="48" height="82" rx="6" fill="#003e31" />
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Únicos arquivos que o app entrega a outros apps (FileProvider): a cópia de segurança, que
+     src/plataforma/guardarArquivo.ts grava em cache/copias/ antes de abrir o "Compartilhar".
+     O template do Capacitor também expunha a raiz do armazenamento externo; o app não usa. -->
+<paths>
+    <cache-path name="copias" path="copias/" />
+</paths>
